@@ -188,6 +188,10 @@ insert into public.encontros (service_date) values ('2026-12-05');
 ```
 
 ## Maintenance
+The free Supabase plan pauses a project after a week without activity. A daily Vercel Cron
+(`vercel.json` → `/api/cron/manter-ativo`, 09:00 UTC) runs one small query to keep it awake. If it ever pauses
+anyway, restore it from the Supabase dashboard.
+
 Delete check-in selfies older than 6 months (SQL Editor):
 ```sql
 delete from storage.objects
