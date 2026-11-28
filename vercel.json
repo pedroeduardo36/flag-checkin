@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "crons": [{ "path": "/api/cron/manter-ativo", "schedule": "0 9 * * *" }]
+  "regions": ["gru1"],
+  "crons": [
+    { "path": "/api/cron/retencao", "schedule": "0 6 * * *" },
+    { "path": "/api/cron/manter-ativo", "schedule": "0 9 * * *" }
+  ]
 }
