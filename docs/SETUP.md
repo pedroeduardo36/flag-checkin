@@ -204,6 +204,10 @@ The retention periods ([inventory](privacy/data-inventory.md)) are applied daily
 (`/api/cron/retencao`, requires `CRON_SECRET` on Vercel). To check or run it by hand:
 `npm run retention` (dry run) and `npm run retention -- --apply`.
 
+The free Supabase plan pauses a project after a week without activity. A daily Vercel Cron
+(`vercel.json` → `/api/cron/manter-ativo`, 09:00 UTC) runs one small query to keep it awake. If it ever pauses
+anyway, restore it from the Supabase dashboard.
+
 ## Structure
 ```
 app/checkin/page.tsx              check-in flow (location → name and birth date or visitor → photo → success)
